@@ -15,5 +15,5 @@ spec:
       containers:
         - name: migrate
           image: busybox:1.36
-          command: ["sh", "-c", "echo 'running migration...'; sleep 15; echo done"]
+          command: ["sh", "-c", "echo 'running migration...'; sleep 15; exit 1"]
           # для эксперимента с падением замените на: echo fail; exit 1
