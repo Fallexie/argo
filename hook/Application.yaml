@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/Fallexie/argo.git
     targetRevision: main
-    path: sync-waves
+    path: hook
   destination:
     server: https://kubernetes.default.svc
     namespace: waves-demo
