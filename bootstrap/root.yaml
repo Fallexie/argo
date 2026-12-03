@@ -1,18 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: hook
+  name: bootstrap
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
     repoURL: https://github.com/Fallexie/argo.git
     targetRevision: main
-    path: hook
+    path: apps
   destination:
     server: https://kubernetes.default.svc
-    namespace: waves-demo
+    namespace: argocd
   syncPolicy:
     automated:
       prune: true
-      selfHeal: true
+      selfHeal: true 
