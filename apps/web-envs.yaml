@@ -15,6 +15,8 @@ spec:
             replicas: "2"
           - env: prod
             replicas: "3"
+          - env: qa
+            replicas: "1"
   template:
     metadata:
       name: 'web-{{.env}}'
