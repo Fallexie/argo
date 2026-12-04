@@ -17,9 +17,10 @@ spec:
             replicas: 5
           - env: qa
             replicas: 2
+    - clusters: {}
   template:
     metadata:
-      name: 'web-{{.env}}'
+      name: '{{name}}web-{{.env}}'
     spec:
       project: default
       source:
@@ -33,7 +34,7 @@ spec:
             - name: message
               value: 'hello from {{.env}}'
       destination:
-        server: https://kubernetes.default.svc
+        server: '{{server}}'
         namespace: 'web-{{.env}}'
       syncPolicy:
         automated:
