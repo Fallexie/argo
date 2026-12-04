@@ -1,3 +1,0 @@
-replicaCount: 3
-message: hello
-image: nginx:1.27
