@@ -9,11 +9,10 @@ spec:
   generators:
     - list:
         elements:
-          - env: |
-              dev
-              stage
-              prod
-              qa
+          - env: dev
+          - env: stage
+          - env: prod
+          - env: qa
   template:
     metadata:
       name: 'web-{{.env}}'
