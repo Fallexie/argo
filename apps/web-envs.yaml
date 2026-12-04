@@ -9,14 +9,11 @@ spec:
   generators:
     - list:
         elements:
-          - env: dev
-            replicas: "1"
-          - env: stage
-            replicas: "2"
-          - env: prod
-            replicas: "3"
-          - env: qa
-            replicas: "1"
+          - env: |
+              dev
+              stage
+              prod
+              qa
   template:
     metadata:
       name: 'web-{{.env}}'
@@ -27,11 +24,14 @@ spec:
         targetRevision: main
         path: charts/web
         helm:
-          parameters:
-            - name: replicaCount
-              value: '{{.replicas}}'
-            - name: message
-              value: 'hello from {{.env}}'
+          valueFiles:
+            - values.yaml
+            - envs/{{.env}}.yaml
+          # parameters:
+            # - name: replicaCount
+              # value: '{{.replicas}}'
+            # - name: message
+              # value: 'hello from {{.env}}'
       destination:
         server: https://kubernetes.default.svc
         namespace: 'web-{{.env}}'
