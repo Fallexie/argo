@@ -30,6 +30,8 @@ spec:
               value: '{{.replicas}}'
             - name: message
               value: 'hello from {{.env}}'
+            - name: image
+              value: '{{.image}}'
       destination:
         server: https://kubernetes.default.svc
         namespace: 'web-{{.env}}'
