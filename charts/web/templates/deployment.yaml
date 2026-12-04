@@ -1,4 +1,4 @@
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web
@@ -13,14 +13,14 @@ spec:
         app: web
     spec:
       containers:
-        - name: web
+        - name: nginx
           image: {{ .Values.image }}
           ports:
             - containerPort: 80
           volumeMounts:
-            - name: web-content
+            - name: html
               mountPath: /usr/share/nginx/html
       volumes:
-        - name: web-content
+        - name: html
           configMap:
-            name: web-content 
+            name: web-content
