@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: web-envs
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+            replicas: "1"
+          - env: stage
+            replicas: "2"
+          - env: prod
+            replicas: "3"
+  template:
+    metadata:
+      name: 'web-{{.env}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/Fallexie/argo.git
+        targetRevision: main
+        path: charts/web
+        helm:
+          parameters:
+            - name: replicaCount
+              value: '{{.replicas}}'
+            - name: message
+              value: 'hello from {{.env}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'web-{{.env}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
