@@ -11,15 +11,15 @@ spec:
         generators:
         - clusters: {}
         - list:
-          elements:
-            - env: dev
-              replicas: 1
-            - env: stage
-              replicas: 3
-            - env: prod
-              replicas: 5
-            - env: qa
-              replicas: 2
+            elements:
+              - env: dev
+                replicas: 1
+              - env: stage
+                replicas: 3
+              - env: prod
+                replicas: 5
+              - env: qa
+                replicas: 2
   template:
     metadata:
       name: '{{.name}}-web-{{.env}}'
