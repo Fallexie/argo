@@ -20,7 +20,7 @@ spec:
     - clusters: {}
   template:
     metadata:
-      name: 'web-{{.env}}'
+      name: '{{name}}-web-{{.env}}'
     spec:
       project: default
       source:
@@ -34,7 +34,7 @@ spec:
             - name: message
               value: 'hello from {{.env}}'
       destination:
-        server: '{{.server}}'
+        server: '{{server}}'
         namespace: 'web-{{.env}}'
       syncPolicy:
         automated:
