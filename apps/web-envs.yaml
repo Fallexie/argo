@@ -20,7 +20,7 @@ spec:
     - clusters: {}
   template:
     metadata:
-      name: '{{.name}}web-{{.env}}'
+      name: 'web-{{.env}}'
     spec:
       project: default
       source:
